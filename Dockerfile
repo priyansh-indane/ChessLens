@@ -1,6 +1,6 @@
-FROM yashindane/chesslens-base:v1
+FROM priyanshindane/chesslens-base:v1
 
-MAINTAINER Yash Indane
+MAINTAINER Priyansh Indane
 
 EXPOSE 87
 
