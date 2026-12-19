@@ -1,7 +1,9 @@
 #!/usr/bin/python3
 
 import argparse
+import os
 
+from dotenv import load_dotenv
 from flask import Flask, render_template, request, jsonify
 from src import board_to_json, fen_generation, move_generation
 
@@ -53,18 +55,26 @@ def analyse():
 
 
 def parseargs() -> None:
-    """Parse command line arguments"""
+    """Load the API key from the environment or command line."""
     global apikey
+
+    load_dotenv()
 
     parser = argparse.ArgumentParser(
         add_help="Argument parser for Plate-fetcher"
     )
 
-    parser.add_argument('--apikey', help="OpenAI API Key", required=True)
+    parser.add_argument(
+        '--apikey',
+        default=os.getenv('OPENAI_API_KEY'),
+        help="OpenAI API Key (defaults to OPENAI_API_KEY from .env)",
+    )
     args = parser.parse_args()
+    if not args.apikey:
+        parser.error("Set OPENAI_API_KEY in .env or provide --apikey")
     apikey = args.apikey
 
 
 if __name__ == '__main__':
     parseargs()
-    app.run(host='0.0.0.0', port=87)
+    app.run(host='0.0.0.0', port=5000)

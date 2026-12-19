@@ -19,7 +19,7 @@ def calculate_move(fen: str, player: str, strength: int) -> str:
         str: The best calculated move in standard UCI notation (e.g., 'e2e4').
     """
     # 1. Safely initialize the engine process for this calculation
-    stockfish = Stockfish(path="exe/stockfish-ubuntu-x86-64-avx2", depth=strength)
+    stockfish = Stockfish(path="exe\stockfish-windows-x86-64-universal.exe", depth=strength)
     
     # 2. Extract active player character ('w' or 'b')
     player_char = player[0].lower()

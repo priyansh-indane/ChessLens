@@ -6,20 +6,18 @@
 </div>
 
 ## Running the application
-```
-$ sudo docker run -dit -p <PORT>:87 --name <CONTAINER-NAME> yashindane/chesslens:v1 --apikey="<OPENAI-API-KEY>"
+
+Install the dependencies, create a `.env` file in the project directory, and add:
+
+```env
+OPENAI_API_KEY=your-openai-api-key
 ```
 
-Port mapping for reaching Docker container hosted on WSL -
+Then start the Flask app:
 
-```
-Powershell
-
-> netsh interface portproxy add v4tov4 listenport=<PORT> listenaddress=0.0.0.0 connectport=<PORT> connectaddress=<eth0 IP of WSL>
-> netsh advfirewall firewall add rule name="Flask PORT" dir=in action=allow protocol=TCP localport=<PORT>
+```bash
+pip install -r requirements.txt
+python app.py
 ```
 
-Live Container logs -
-```
-$ sudo docker logs -f <CONTAINER-ID>
-```
+Open `http://localhost:5000/chesslens` in your browser.
