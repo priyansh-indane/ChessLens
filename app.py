@@ -1,10 +1,5 @@
 #!/usr/bin/python3
 
-# ChessLens Application
-# Author: Yash Indane
-# Email: <yashindane46@gmail.com>
-# License: MIT
-
 import argparse
 
 from flask import Flask, render_template, request, jsonify
